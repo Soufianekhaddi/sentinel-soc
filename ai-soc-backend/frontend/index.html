@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel — SOC Intelligence</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Sentinel home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.8v5.7c0 5.2 3.6 9.2 8.5 10.5 4.9-1.3 8.5-5.3 8.5-10.5V5.8L12 2Z"/><path d="m8.2 12.1 2.4 2.4 5.2-5.2"/></svg>
+      </span>
+      <span>Sentinel</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-section="overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        Vue d’ensemble
+      </button>
+      <p class="nav-label">Sécurité</p>
+      <button class="nav-item" data-section="alerts">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        Événements
+        <span class="nav-count" id="navAlertCount">0</span>
+      </button>
+      <button class="nav-item" data-section="hunting">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        Threat hunting
+      </button>
+      <button class="nav-item" data-section="assets">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+        Agents
+      </button>
+      <button class="nav-item" data-section="modules">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+        Modules Wazuh
+      </button>
+      <p class="nav-label">Gestion</p>
+      <button class="nav-item" data-section="rules">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="18" r="2" fill="white"/></svg>
+        Règles &amp; décoders
+      </button>
+      <button class="nav-item" data-section="investigations">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10M8 20v-6h8v6"/></svg>
+        Investigations
+      </button>
+      <button class="nav-item" data-section="architecture">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8" y="16" width="8" height="5" rx="1"/><path d="M6.5 8v4h11V8M12 12v4"/></svg>
+        Architecture
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-status">
+        <span class="pulse"></span>
+        <div><strong>Systèmes opérationnels</strong><small>Dernière sync <span id="syncTime">à l'instant</span></small></div>
+      </div>
+      <button class="profile" type="button">
+        <span class="avatar">AK</span>
+        <span><strong>Analyste SOC</strong><small>Administrateur</small></span>
+        <span class="chevron">›</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="globalSearch" type="search" placeholder="Rechercher une alerte, un hôte…">
+        <kbd>⌘ K</kbd>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="refresh-button" id="refreshButton">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+          Actualiser
+        </button>
+        <button class="refresh-button" id="logoutButton" type="button">Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><span></span> Centre de commande</p>
+          <h1>Bonjour, Analyste.</h1>
+          <p id="heroSubtitle">Voici votre panorama de sécurité en temps réel.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit-core">SOC</div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Indicateurs">
+        <article class="metric-card">
+          <div class="metric-icon violet"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+          <div><span>Alertes totales</span><strong id="totalAlerts">—</strong><small id="totalAlertsMeta">Chargement…</small></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon coral"><svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.6 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><span>Critiques</span><strong id="criticalAlerts">—</strong><small id="criticalAlertsMeta">nécessitent votre attention</small></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><span>Temps moyen</span><strong id="meanTime">—</strong><small id="meanTimeMeta">Aucune mesure disponible</small></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon green"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.3-5.7"/><path d="m20 4-9 9-3-3"/></svg></div>
+          <div><span>Résolues</span><strong id="resolvedAlerts">—</strong><small id="resolvedAlertsMeta">Aucun statut de résolution fourni</small></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel activity-panel">
+          <div class="panel-head">
+            <div><p class="panel-kicker">Flux des 24 heures</p><h2>Activité &amp; risques</h2></div>
+            <select id="chartRange" aria-label="Période">
+              <option>24 heures</option>
+              <option>7 jours</option>
+              <option>30 jours</option>
+            </select>
+          </div>
+          <div class="chart-summary">
+            <strong id="chartTotal">0</strong>
+            <span>événements détectés</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="activityChart" aria-label="Graphique d'activité"></canvas>
+          </div>
+        </article>
+
+        <article class="panel health-panel">
+          <div class="panel-head">
+            <div><p class="panel-kicker">Infrastructure</p><h2>Santé des sources</h2></div>
+            <button class="more-button" aria-label="Plus d'options">•••</button>
+          </div>
+          <div class="health-score">
+            <div class="score-ring"><span id="healthScore">—</span><small>%</small></div>
+            <div><strong id="healthLabel">Chargement</strong><p id="healthDescription">Vérification des sources locales.</p></div>
+          </div>
+          <div class="source-list" id="sourceList">
+            <div class="source-row"><span class="source-logo wazuh">W</span><div><strong>Wazuh</strong><small>Collecteur</small></div><span class="source-health">Chargement</span></div>
+            <div class="source-row"><span class="source-logo agents">A</span><div><strong>Agents</strong><small>Endpoints</small></div><span class="source-health">Chargement</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel alerts-panel">
+        <div class="panel-head alerts-head">
+          <div><p class="panel-kicker">File d’attente intelligente</p><h2>Alertes prioritaires</h2></div>
+          <div class="filters">
+            <button class="filter active" data-filter="all">Toutes</button>
+            <button class="filter" data-filter="critical">Critiques</button>
+            <button class="filter" data-filter="high">Élevées</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Alerte</th><th>Source</th><th>Sévérité</th><th>Priorité</th><th>Heure</th><th></th></tr></thead>
+            <tbody id="alertTable"></tbody>
+          </table>
+          <div class="loading" id="loadingState">
+            <span></span><p>Analyse des événements…</p>
+          </div>
+          <div class="empty" id="emptyState" hidden>Aucune alerte ne correspond à cette recherche.</div>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="huntingSection" hidden>
+        <div class="section-heading">
+          <div><p class="panel-kicker">Exploration libre</p><h2>Threat hunting</h2></div>
+          <p>Filtrer les événements collectés par hôte, règle, groupe ou MITRE.</p>
+        </div>
+        <div class="hunting-toolbar">
+          <div class="search inline-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="huntingSearch" type="search" placeholder="agent.name:DESKTOP… rule.groups:sysmon">
+          </div>
+          <select id="huntingField" aria-label="Champ de recherche"><option value="all">Tous les champs</option><option value="agent">Agent</option><option value="rule">Règle</option><option value="mitre">MITRE</option></select>
+          <button class="primary-action" id="runHunt">Exécuter la recherche</button>
+        </div>
+        <div class="hunting-results" id="huntingResults"></div>
+      </section>
+
+      <section class="workspace-section" id="agentsSection" hidden>
+        <div class="section-heading"><div><p class="panel-kicker">Inventaire</p><h2>Agents</h2></div><p>Inventaire construit à partir des événements disponibles.</p></div>
+        <div class="agent-grid" id="agentGrid"></div>
+      </section>
+
+      <section class="workspace-section" id="modulesSection" hidden>
+        <div class="section-heading"><div><p class="panel-kicker">Modules &amp; possibilités</p><h2>Modules inspirés de Wazuh</h2></div><p>Fonctions affichables dès que les collecteurs correspondants exposent les données.</p></div>
+        <div class="module-grid">
+          <article class="module-card"><span class="module-icon">VM</span><div><h3>Vulnerability detection</h3><p>Inventaire logiciel et niveaux d’exposition lorsque les données sont disponibles.</p></div><span class="module-state">À connecter</span></article>
+          <article class="module-card"><span class="module-icon">IM</span><div><h3>File integrity monitoring</h3><p>Surveillance des modifications de fichiers critiques.</p></div><span class="module-state">À connecter</span></article>
+          <article class="module-card"><span class="module-icon">RC</span><div><h3>Regulatory compliance</h3><p>Vues PCI DSS, GDPR et ISO 27001 à partir des contrôles.</p></div><span class="module-state">À connecter</span></article>
+          <article class="module-card"><span class="module-icon">CA</span><div><h3>Configuration assessment</h3><p>État SCA des actifs et écarts de configuration.</p></div><span class="module-state">À connecter</span></article>
+          <article class="module-card"><span class="module-icon">MD</span><div><h3>Malware detection</h3><p>Corrélation avec Syscheck, VirusTotal ou EDR.</p></div><span class="module-state">À connecter</span></article>
+          <article class="module-card"><span class="module-icon">CL</span><div><h3>Cloud security</h3><p>Amazon Security Lake, Azure, AWS et logs cloud.</p></div><span class="module-state">À connecter</span></article>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="rulesSection" hidden>
+        <div class="section-heading"><div><p class="panel-kicker">Détection</p><h2>Règles &amp; décoders</h2></div><p>Résumé des règles présentes dans les événements chargés.</p></div>
+        <div class="rules-layout">
+          <div class="panel mini-panel"><h3>Règles détectées</h3><div id="rulesList"></div></div>
+          <div class="panel mini-panel"><h3>MITRE ATT&amp;CK observé</h3><div id="mitreList"></div></div>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="investigationsSection" hidden>
+        <div class="section-heading"><div><p class="panel-kicker">Cycle de réponse</p><h2>Investigations</h2></div><p>Dossiers disponibles à partir des alertes et du moteur d’investigation local.</p></div>
+        <div class="investigation-grid" id="investigationGrid"></div>
+      </section>
+
+      <section class="workspace-section" id="architectureSection" hidden>
+        <div class="section-heading"><div><p class="panel-kicker">Topologie réseau</p><h2>Architecture réseau</h2></div><p>Chemin connu des événements, depuis la machine cible jusqu’à l’interface SOC.</p></div>
+        <div class="network-board">
+          <div class="network-row network-row-main">
+            <article class="network-node target-node">
+              <span class="node-type">Machine cible</span>
+              <strong id="architectureTarget">Chargement…</strong>
+              <small id="architectureAgent">Agent Wazuh</small>
+              <div class="node-address" id="architectureTargetIp">IP en cours de lecture</div>
+            </article>
+            <div class="network-link">
+              <span>Agent Wazuh</span>
+              <div class="link-line"></div>
+              <small>Événements chiffrés / port à confirmer</small>
+            </div>
+            <article class="network-node server-node">
+              <span class="node-type">Serveur Wazuh</span>
+              <strong id="architectureManager">Chargement…</strong>
+              <small>Manager Wazuh</small>
+              <div class="node-address unknown">Adresse IP à confirmer</div>
+            </article>
+          </div>
+          <div class="network-vertical">
+            <span>Alertes / API locale</span>
+            <div class="vertical-line"></div>
+          </div>
+          <div class="network-row network-row-backend">
+            <article class="network-node collector-node">
+              <span class="node-type">Collecte</span>
+              <strong>wazuh_collector.py</strong>
+              <small>Récupération / import</small>
+            </article>
+            <div class="network-link short"><div class="link-line"></div></div>
+            <article class="network-node data-node">
+              <span class="node-type">Stockage</span>
+              <strong>SQLite</strong>
+              <small>alerts.sqlite3</small>
+            </article>
+            <div class="network-link short"><div class="link-line"></div></div>
+            <article class="network-node api-node">
+              <span class="node-type">Application SOC</span>
+              <strong>FastAPI + Frontend</strong>
+              <small>127.0.0.1:8000</small>
+            </article>
+          </div>
+          <div class="network-services">
+            <article><strong>Prioritization</strong><small>Scoring &amp; routage</small></article>
+            <article><strong>Workflow</strong><small>Investigation LangGraph</small></article>
+            <article><strong>Analyst</strong><small>Explication locale</small></article>
+          </div>
+        </div>
+        <div class="architecture-note"><strong>Flux connu</strong><p id="architectureFlowNote">Chargement des données de topologie…</p></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div><p class="panel-kicker">Détail de l’incident</p><h2 id="drawerTitle">Alerte</h2></div>
+      <button class="close-button" id="closeDrawer" aria-label="Fermer">×</button>
+    </div>
+    <div id="drawerContent" class="drawer-content"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/assets/app.js?v=2"></script>
+</body>
+</html>

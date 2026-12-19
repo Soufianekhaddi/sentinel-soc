@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — Sentinel SOC</title>
+  <link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark">S</div>
+      <div><strong>Sentinel SOC</strong><span>Security Operations Center</span></div>
+    </section>
+    <section class="auth-card" aria-labelledby="title">
+      <p class="eyebrow">Espace sécurisé</p>
+      <h1 id="title">Connexion</h1>
+      <p class="subtitle">Accédez à votre console de supervision.</p>
+      <form id="authForm" novalidate>
+        <label for="username">Nom d’utilisateur</label>
+        <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="50">
+        <label for="password">Mot de passe</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" aria-label="Afficher le mot de passe">Afficher</button>
+        </div>
+        <div class="form-error" id="formError" role="alert" hidden></div>
+        <button class="submit" type="submit">Se connecter</button>
+      </form>
+      <p class="auth-switch">Nouveau sur Sentinel ? <a href="/signup">Créer un compte</a></p>
+    </section>
+  </main>
+  <script src="/assets/auth.js"></script>
+</body>
+</html>

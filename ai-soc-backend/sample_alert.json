@@ -1,0 +1,75 @@
+{
+  "agent": {
+    "ip": "192.168.47.129",
+    "name": "DESKTOP-VAK5BAE",
+    "id": "002"
+  },
+  "manager": {
+    "name": "ubuntuserver"
+  },
+  "data": {
+    "win": {
+      "eventdata": {
+        "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "processGuid": "{24aa34c5-b1e1-6b15-8e01-000000000d00}",
+        "processId": "8844",
+        "utcTime": "2026-12-06 19:05:06.959",
+        "targetFilename": "C:\\Users\\Test\\AppData\\Local\\Temp\\__PSScriptPolicyTest_wzjazmiv.frg.ps1",
+        "creationUtcTime": "2026-12-06 19:05:06.959",
+        "user": "DESKTOP-VAK5BAE\\Test"
+      },
+      "system": {
+        "eventID": "11",
+        "keywords": "0x8000000000000000",
+        "providerGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+        "level": "4",
+        "channel": "Microsoft-Windows-Sysmon/Operational",
+        "opcode": "0",
+        "message": "\"File created:\r\nRuleName: -\r\nUtcTime: 2026-12-06 19:05:06.959\r\nProcessGuid: {24aa34c5-b1e1-6b15-8e01-000000000d00}\r\nProcessId: 8844\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nTargetFilename: C:\\Users\\Test\\AppData\\Local\\Temp\\__PSScriptPolicyTest_wzjazmiv.frg.ps1\r\nCreationUtcTime: 2026-12-06 19:05:06.959\r\nUser: DESKTOP-VAK5BAE\\Test\"",
+        "version": "2",
+        "systemTime": "2026-12-06T19:05:07.0048752Z",
+        "eventRecordID": "6934",
+        "threadID": "3336",
+        "computer": "DESKTOP-VAK5BAE",
+        "task": "11",
+        "processID": "2816",
+        "severityValue": "INFORMATION",
+        "providerName": "Microsoft-Windows-Sysmon"
+      }
+    }
+  },
+  "rule": {
+    "firedtimes": 1,
+    "mail": true,
+    "level": 15,
+    "description": "Executable file dropped in folder commonly used by malware",
+    "groups": [
+      "sysmon",
+      "sysmon_eid11_detections",
+      "windows"
+    ],
+    "mitre": {
+      "technique": [
+        "Ingress Tool Transfer"
+      ],
+      "id": [
+        "T1105"
+      ],
+      "tactic": [
+        "Command and Control"
+      ]
+    },
+    "id": "92213"
+  },
+  "decoder": {
+    "name": "windows_eventchannel"
+  },
+  "input": {
+    "type": "log"
+  },
+  "@timestamp": "2026-12-06T19:05:08.373Z",
+  "location": "EventChannel",
+  "id": "1796583908.861037",
+  "timestamp": "2026-12-06T19:05:08.373+0000",
+  "_id": "mwC-TKIBkIxyRBxW7HFz"
+}

@@ -1,0 +1,61 @@
+{
+  "test_seed": 43,
+  "held_out_episodes": 128,
+  "alerts": 4096,
+  "critical_cases": 406,
+  "policies": {
+    "rules-v1": {
+      "under_routed": 190,
+      "critical_under_routed": 34,
+      "work_units": 5906,
+      "mean_reward": -1.3752
+    },
+    "dqn": {
+      "under_routed": 819,
+      "critical_under_routed": 372,
+      "work_units": 3708,
+      "mean_reward": -0.8858
+    }
+  },
+  "agreement": 0.66357421875,
+  "routes": [
+    "archive",
+    "quick_summary",
+    "investigate",
+    "human_review"
+  ],
+  "counts_rows_rules_columns_dqn": [
+    [
+      1207,
+      0,
+      0,
+      0
+    ],
+    [
+      424,
+      937,
+      1,
+      0
+    ],
+    [
+      0,
+      246,
+      536,
+      0
+    ],
+    [
+      9,
+      97,
+      601,
+      38
+    ]
+  ],
+  "simulator": "synthetic-routing-v1",
+  "training_seed": 42,
+  "training_transitions": 32768,
+  "sample_at_empty_queue": {
+    "alert_id": "1796583908.861037",
+    "rules-v1": "human_review",
+    "dqn": "investigate"
+  }
+}
