@@ -9,6 +9,9 @@ api_url <- Sys.getenv("SENTINEL_API_URL", "http://127.0.0.1:8000")
 css <- "
 :root { --ink:#18202f; --muted:#738096; --violet:#6c5ce7; --paper:#f5f7fb; --line:#e8edf5; }
 html, body { background:var(--paper)!important; color:var(--ink)!important; }
+#sentinel-app { min-height:100vh; }
+.sentinel-sidebar { position:fixed; z-index:40; inset:0 auto 0 0; width:238px; height:100vh; overflow-y:auto; background:rgba(255,255,255,.97)!important; border-right:1px solid var(--line)!important; padding:26px 18px!important; box-shadow:10px 0 35px rgba(48,58,86,.04); }
+.sentinel-main { min-height:100vh; margin-left:238px; background:var(--paper); }
 .bslib-page-sidebar>.main { margin-left:238px!important; padding:0!important; background:var(--paper); }
 .bslib-page-sidebar>.sidebar { position:fixed!important; width:238px!important; inset:0 auto 0 0!important; height:100vh!important; background:rgba(255,255,255,.96)!important; border-right:1px solid var(--line)!important; padding:26px 18px!important; }
 .bslib-page-sidebar .sidebar-toggle { display:none; }
@@ -44,7 +47,7 @@ html, body { background:var(--paper)!important; color:var(--ink)!important; }
 .login-card h2 { margin:4px 0 8px; }.login-card .subtitle { color:var(--muted); }
 .topbar button { margin-left:8px; }
 @media(max-width:1100px){.metric-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.agent-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.bslib-page-sidebar>.sidebar{transform:translateX(-105%)}.bslib-page-sidebar>.main{margin-left:0!important}.content{padding:22px 18px}.metric-grid{grid-template-columns:1fr}.hero-orbit{display:none}.topbar{padding:0 18px}}
+@media(max-width:760px){.sentinel-sidebar{transform:translateX(-105%); transition:.3s}.sentinel-sidebar.mobile-open{transform:none}.sentinel-main{margin-left:0}.content{padding:22px 18px}.metric-grid{grid-template-columns:1fr}.hero-orbit{display:none}.topbar{padding:0 18px}}
 "
 
 ui <- fluidPage(
@@ -73,9 +76,9 @@ server <- function(input, output, session) {
         )
       )
     } else {
-      div(
+      div(id="sentinel-app",
         div(
-          class = "sidebar",
+          class = "sentinel-sidebar",
           div(class = "brand-row", div(class = "brand-mark", "S"), "Sentinel"),
           div(class = "nav-title", "Sécurité"),
           div(
@@ -84,7 +87,7 @@ server <- function(input, output, session) {
           )
         ),
         div(
-          class = "main",
+          class = "sentinel-main",
           div(class = "topbar", actionButton("refresh", "Actualiser", class = "btn-dark"), actionButton("logout", "Déconnexion", class = "btn-outline-secondary")),
           uiOutput("workspace")
         )
