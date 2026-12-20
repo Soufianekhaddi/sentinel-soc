@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+import main
 from main import app
 from prioritization import event_time
 
@@ -19,10 +20,16 @@ class WorkflowTests(unittest.TestCase):
         self.addCleanup(self.client.close)
         store = patch("workflow.list_alerts", return_value=self.rows)
         analyst = patch("workflow.generate", return_value={"summary": "offline fixture"})
+        session = patch.object(main, "require_session", return_value="test")
+        csrf = patch.object(main, "ensure_csrf", return_value=None)
         self.generate = analyst.start()
         store.start()
+        session.start()
+        csrf.start()
         self.addCleanup(store.stop)
         self.addCleanup(analyst.stop)
+        self.addCleanup(session.stop)
+        self.addCleanup(csrf.stop)
         self.url = f"/api/alerts/{self.alert['manager']['name']}/{self.alert['id']}/investigation"
 
     def test_routes(self):

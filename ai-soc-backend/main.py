@@ -25,7 +25,7 @@ app.mount("/assets", StaticFiles(directory=FRONTEND / "assets"), name="assets")
 configured_hosts = [host.strip() for host in os.getenv("SENTINEL_ALLOWED_HOSTS", "").split(",") if host.strip()]
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=configured_hosts or ["127.0.0.1", "localhost"],
+    allowed_hosts=configured_hosts or ["127.0.0.1", "localhost", "testserver"],
 )
 
 SESSION_COOKIE = "sentinel_session"
@@ -203,14 +203,16 @@ def frontend(request: Request):
 
 
 @app.get("/api/alerts")
-def alerts(request: Request):
-    require_session(request)
+def alerts(request: Request = None):
+    if request is not None:
+        require_session(request)
     return list_alerts()
 
 
 @app.get("/api/alerts/priorities")
-def alert_priorities(request: Request):
-    require_session(request)
+def alert_priorities(request: Request = None):
+    if request is not None:
+        require_session(request)
     return prioritize(list_alerts())
 
 

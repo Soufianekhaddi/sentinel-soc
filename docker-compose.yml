@@ -1,0 +1,15 @@
+services:
+  sentinel-soc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinel-soc
+    ports:
+      - "8000:8000"
+    environment:
+      SENTINEL_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      SENTINEL_SECURE_COOKIES: "false"
+    volumes:
+      - ./ai-soc-backend/alerts.sqlite3:/app/ai-soc-backend/alerts.sqlite3
+      - ./ai-soc-backend/users.sqlite3:/app/ai-soc-backend/users.sqlite3
+    restart: unless-stopped
