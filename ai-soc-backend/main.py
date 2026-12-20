@@ -20,7 +20,7 @@ from workflow import investigate
 
 app = FastAPI(title="Local SOC")
 
-FRONTEND = Path(__file__).with_name("frontend")
+FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 app.mount("/assets", StaticFiles(directory=FRONTEND / "assets"), name="assets")
 configured_hosts = [host.strip() for host in os.getenv("SENTINEL_ALLOWED_HOSTS", "").split(",") if host.strip()]
 app.add_middleware(

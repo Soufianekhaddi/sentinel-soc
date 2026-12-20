@@ -24,6 +24,8 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 
 Ouvrir `http://127.0.0.1:8000/login`.
 
+Le dossier `frontend/` est placé à la racine du dépôt, à côté de `ai-soc-backend/`.
+
 ## Sécurité
 
 - Ne jamais committer les fichiers `.env`, bases SQLite, certificats ou jetons.
