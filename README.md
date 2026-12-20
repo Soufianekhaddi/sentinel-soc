@@ -26,6 +26,18 @@ Ouvrir `http://127.0.0.1:8000/login`.
 
 Le dossier `frontend/` est placé à la racine du dépôt, à côté de `ai-soc-backend/`.
 
+## Frontend R Shiny
+
+Un frontend R Shiny alternatif est disponible dans `shiny-front/`. Il appelle les endpoints FastAPI
+et ne lit pas directement SQLite.
+
+```powershell
+cd shiny-front
+Rscript run_shiny.R
+```
+
+L'application est disponible sur `http://127.0.0.1:3838` lorsque FastAPI tourne sur le port 8000.
+
 ## Sécurité
 
 - Ne jamais committer les fichiers `.env`, bases SQLite, certificats ou jetons.
